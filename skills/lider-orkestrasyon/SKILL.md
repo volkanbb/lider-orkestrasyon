@@ -1,11 +1,11 @@
 ---
-name: "opus-lider-orkestrasyon"
-description: "Karmaşık, çok parçalı yazılım/full-stack işlerinde hesabın planındaki en üst model (kredi gerektiren Fable hariç; bugün Opus) lider olarak planlar, sözleşmeleri ve ortak dosyaları önce kendisi kurar, bağımsız görevleri Haiku/Sonnet'e paralel devreder, çıktıyı kendisi doğrular ve uçtan uca test eder, başarısız olanları lidere yükseltir."
+name: "lider-orkestrasyon"
+description: "Karmaşık, çok parçalı yazılım/full-stack işlerinde hesabın planındaki en üst model (kredi gerektiren modeller hariç) lider olarak planlar, sözleşmeleri ve ortak dosyaları önce kendisi kurar, bağımsız görevleri Haiku/Sonnet'e paralel devreder, çıktıyı kendisi doğrular ve uçtan uca test eder, başarısız olanları lidere yükseltir."
 ---
 
 # Lider Model Orkestrasyonu
 
-Bu skill, büyük ve çok parçalı işlerde (full-stack proje, çok dosyalı refactor, yeni özellik, mimari değişiklik, hata avı) şu düzeni uygular: **hesabın planındaki en üst model (bugün Opus) lider/planlayıcıdır, ucuz modeller işçidir, işçi başarısız olursa lider devralır.**
+Bu skill, büyük ve çok parçalı işlerde (full-stack proje, çok dosyalı refactor, yeni özellik, mimari değişiklik, hata avı) şu düzeni uygular: **hesabın planındaki en üst model lider/planlayıcıdır, ucuz modeller işçidir, işçi başarısız olursa lider devralır.**
 
 ## Ne zaman kullan
 - İş 3+ bağımsız parçaya bölünebiliyorsa (ör. veritabanı + API + arayüz + test).
@@ -18,9 +18,9 @@ Tek dosyalık küçük düzeltme, kısa soru, basit script: doğrudan kendin yap
 ## Akış
 
 ### 1. Lider rolü (en üst model)
-Lider her zaman **hesabın planına dahil olan en üst modeldir**. Yalnızca ek kullanım kredisiyle (usage credit) çalışan modeller lider ya da işçi olarak **asla** seçilmez; şu an bu **Fable**'dır (`fable`, ör. Fable 5 / `claude-fable-5-1`). Bugün bu kurala göre lider **Opus**'tur (`opus`).
-- Daha yeni/üst bir model çıkarsa ve plana dahilse (kredi gerektirmiyorsa) lider o olur; emin değilsen Opus'ta kal.
-- Şu an çalışan model lider modeli değilse planlama için `Agent` aracını lider modeliyle (`model: "opus"`) çağır (plan alt ajanı, yalnızca plan üretir, kod yazmaz). Zaten lider modelindeysen planı kendin yap.
+Lider her zaman **hesabın planına dahil olan en üst modeldir**. Yalnızca ek kullanım kredisiyle (usage credit) çalışan modeller lider ya da işçi olarak **asla** seçilmez; şu an bu **Fable**'dır (`fable`, ör. Fable 5 / `claude-fable-5-1`).
+- Daha yeni/üst bir model çıkarsa ve plana dahilse (kredi gerektirmiyorsa) lider o olur; emin değilsen kullanılabilen en üst seçenekte kal.
+- Şu an çalışan model lider modeli değilse planlama için `Agent` aracını `model` alanına lider modelini (araçta sunulan, kredi gerektirmeyen en üst seçenek) vererek çağır (plan alt ajanı, yalnızca plan üretir, kod yazmaz). Zaten lider modelindeysen planı kendin yap.
 - `Agent` aracında `model: "fable"` kullanma; Fable'ı yalnızca kullanıcı o iş için açıkça isterse kullan.
 
 Planlamadan önce ilgili kodu oku ve varsa ölçüm/günlük verisine bak: darboğaz ya da hata tahminle değil veriyle seçilsin.
@@ -43,7 +43,7 @@ Birden çok işçiyi ilgilendiren dosyaları işçilere bırakma; delegasyondan 
 |---|---|
 | Dosya arama, listeleme, basit dönüşüm, boilerplate, format, yorum/dokümantasyon, basit CRUD, test iskeleti | `haiku` |
 | Orta zorlukta uygulama: bir endpoint, bir bileşen, bir migration, birim test yazma, bilinen bir hatayı düzeltme | `sonnet` |
-| Mimari, şema tasarımı, güvenlik, performans, karmaşık hata kök nedeni, birden çok parçayı etkileyen kararlar, entegrasyon | lider modeli (bugün `opus`; `fable` asla) |
+| Mimari, şema tasarımı, güvenlik, performans, karmaşık hata kök nedeni, birden çok parçayı etkileyen kararlar, entegrasyon | lider modeli (`fable` asla) |
 
 Şüphede kalırsan bir üst seviyeyi seç; ama gereksiz yere lider modelini kullanma. Kredi gerektiren model (Fable) bu tabloda hiçbir görev için seçilmez.
 
